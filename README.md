@@ -56,15 +56,20 @@ To reset early, just delete `are_progress.json`.
   cites its source. If an answer seems wrong, check the citation, since that check is
   itself good studying. Confirm code figures against the edition your jurisdiction has
   adopted, and contract language against the current AIA documents.
-- **Topics covered.** PcM: additional services, claims-made coverage, standard of care,
-  overhead and multipliers, instruments of service, firm structure, title laws, statute
-  of repose, fee methods, QA programs. PjM: float, earned value, flow-down, RFIs, change
-  authority, nonconforming work, fast-track, resource leveling, record documents,
-  suspension. CE: correction period, payment certification, submittals, substitutions,
-  final payment waiver, initial decisions, retainage, site visits, CCD pricing, POE.
-  PA: efficiency ratios, zoning envelope, load factor, allowable area, mixed occupancy,
-  soils, existing building code, orientation, parking, budget reconciliation. PPD: egress
-  capacity, common path, ramps, HVAC selection, glazing trade-offs, escalation, lateral
-  systems, acoustics, site slopes, thermal bridging. PDD: vapor retarders, cavity wall
-  flashing, tapered roofing, masonry joints, rebar cover, firestopping, rainscreen
-  drainage, specification types, wood shrinkage, door clearances.
+- **Question style (bank version 2, Dec 2026).** Answer lengths and letters are balanced,
+  so the longest option is no hint. Some items say "Check the two that apply" (or three),
+  and numeric answers are listed from low to high, as on the real exam.
+- **Topics covered.** PcM: consequential damages waiver, utilization, Brooks Act selection,
+  sealing and responsible control, supplier payments, insurance types, joint ventures,
+  architectural copyright, worker classification, owner's responsibilities. PjM: schematic
+  design deliverables, CM as constructor, design-build roles, owner's consultants, bids over
+  budget, fee by phase, addenda, BIM level of development, deferred submittals, IPD. CE:
+  minor changes, concealed conditions, claim deadlines, substantial completion, owner's
+  right to carry out the work, site safety hazards, withholding certification, added
+  testing, uncovering work, partial occupancy. PA: small assembly occupancy, occupant load,
+  zoning relief, FAR, historic treatments, Problem Seeking, hot-humid climate, accessible
+  site routes, accessible parking, Phase I ESA. PPD: construction types, sprinkler height
+  increases, flat plates, life-cycle cost, stair risers, elevator types, fire separation
+  distance, building height, accessible toilet rooms, light shelves. PDD: slab joints,
+  dissimilar metals, sealant joints, fire door ratings, SectionFormat, sill pans, reach
+  ranges, handrails and guards, treated wood on slabs, waterproofing.

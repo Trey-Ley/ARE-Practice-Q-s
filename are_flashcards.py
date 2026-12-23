@@ -109,7 +109,7 @@ def render(qs, d, letter, note=""):
 QUESTION {i} — {esc(q['division'])} · {esc(NAMES[q['division']])}</div>
 <p style="{css_q}">{esc(q['stem'])}</p><table cellpadding="3" style="font-size:15px">""")
         text += [f"--- QUESTION {i} — {q['division']} ({NAMES[q['division']]})", q["stem"], ""]
-        for ltr in "ABCD":
+        for ltr in sorted(q["options"]):
             html.append(f'<tr><td valign="top"><b>{ltr}.</b></td><td>{esc(q["options"][ltr])}</td></tr>')
             text.append(f"   {ltr}. {q['options'][ltr]}")
         html.append("</table>")
@@ -122,15 +122,23 @@ padding:14px 0;border-top:1px solid #ddd">↓ answers below — scroll when you'
     text += ["", "=" * 60, "ANSWERS (scroll past)", "=" * 60, ""]
 
     for i, q in enumerate(qs, 1):
-        c = q["correct"]
+        # "correct" is one letter, or a list of letters for "check the ones that apply" items
+        cs = q["correct"] if isinstance(q["correct"], list) else [q["correct"]]
+        if len(cs) == 1:
+            ans_html = f'<b style="color:#1e7a34">Correct: {cs[0]}.</b> {esc(q["options"][cs[0]])}'
+            ans_text = [f"Correct: {cs[0]}. {q['options'][cs[0]]}"]
+        else:
+            ans_html = (f'<b style="color:#1e7a34">Correct: {", ".join(cs)}.</b><br>'
+                        + "<br>".join(f"{c}. {esc(q['options'][c])}" for c in cs))
+            ans_text = [f"Correct: {', '.join(cs)}."] + [f"   {c}. {q['options'][c]}" for c in cs]
         html.append(f"""<div style="margin:18px 0 6px;font:600 12px/1 Helvetica,sans-serif;
 letter-spacing:.08em;color:#8a6d3b">QUESTION {i} — {esc(q['division'])}</div>
-<p style="margin:0 0 8px"><b style="color:#1e7a34">Correct: {c}.</b> {esc(q['options'][c])}</p>
+<p style="margin:0 0 8px">{ans_html}</p>
 <p style="margin:0 0 10px">{esc(q['why_correct'])}</p>
 <div style="font:600 13px Helvetica,sans-serif;margin-bottom:4px">Why the others fail</div><ul style="margin:0 0 8px;padding-left:20px">""")
-        text += [f"QUESTION {i} — {q['division']}", f"Correct: {c}. {q['options'][c]}", q["why_correct"], "Why the others fail:"]
-        for ltr in "ABCD":
-            if ltr == c:
+        text += [f"QUESTION {i} — {q['division']}"] + ans_text + [q["why_correct"], "Why the others fail:"]
+        for ltr in sorted(q["options"]):
+            if ltr in cs:
                 continue
             html.append(f'<li style="margin-bottom:5px"><b>{ltr}.</b> {esc(q["why_wrong"].get(ltr, ""))}</li>')
             text.append(f"   {ltr}. {q['why_wrong'].get(ltr, '')}")
